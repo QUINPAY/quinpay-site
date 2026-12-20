@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = "npm install"
+  command = "echo 'no build step needed'"
 
 [functions]
   directory = "netlify/functions"
