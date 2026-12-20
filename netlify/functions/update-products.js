@@ -34,7 +34,7 @@ exports.handler = async function (event) {
 
     // merge incoming changes: { productId: { price, in_stock } }
     for (const [id, change] of Object.entries(changes)) {
-      overrides[id] = { ...(overrides[id] || {}), ...change };
+      overrides[id] = { ...(overrides[id] || {}), ...change, at: Date.now() };
     }
 
     await store.setJSON("overrides", overrides);
