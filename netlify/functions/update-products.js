@@ -1,4 +1,10 @@
-const { getQuinpayStore } = require("./lib/store");
+const { getStore } = require("@netlify/blobs");
+function getQuinpayStore() {
+  const siteID = process.env.BLOBS_SITE_ID;
+  const token = process.env.BLOBS_TOKEN;
+  if (siteID && token) return getStore({ name: "quinpay", siteID, token });
+  return getStore("quinpay");
+}
 
 exports.handler = async function (event) {
   if (event.httpMethod !== "POST") {
